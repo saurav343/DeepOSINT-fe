@@ -1,0 +1,13 @@
+*
+!package.json
+!package-lock.json
+!index.html
+!vite.config.ts
+!tsconfig.json
+!playwright.config.ts
+!src/
+!src/**
+!e2e/
+!e2e/**
+!deploy/
+!deploy/**

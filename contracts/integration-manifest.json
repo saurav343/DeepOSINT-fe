@@ -1,0 +1,96 @@
+{
+  "api_prefix": "/api/v1",
+  "auth": "operator bearer",
+  "capabilities": "GET /api/v1/capabilities",
+  "default_development_loopback": "http://127.0.0.1:8000",
+  "generate": "python -m scripts.generate_api_contract",
+  "openapi_sha256": "c06ec9129b77ee731947185094a5e7072910070dfd641f6cd89e9e7fb3cb56ef",
+  "openapi_url": "/openapi.json",
+  "operations": {
+    "/api/v1/auth/login": [
+      "post"
+    ],
+    "/api/v1/auth/logout": [
+      "post"
+    ],
+    "/api/v1/auth/me": [
+      "get"
+    ],
+    "/api/v1/capabilities": [
+      "get"
+    ],
+    "/api/v1/health": [
+      "get"
+    ],
+    "/api/v1/jobs": [
+      "get",
+      "post"
+    ],
+    "/api/v1/jobs/validate": [
+      "post"
+    ],
+    "/api/v1/jobs/{job_id}": [
+      "get"
+    ],
+    "/api/v1/jobs/{job_id}/actions": [
+      "get"
+    ],
+    "/api/v1/jobs/{job_id}/artifacts": [
+      "get"
+    ],
+    "/api/v1/jobs/{job_id}/artifacts/{artifact_id}": [
+      "get"
+    ],
+    "/api/v1/jobs/{job_id}/cancel": [
+      "post"
+    ],
+    "/api/v1/jobs/{job_id}/diagnostics": [
+      "get"
+    ],
+    "/api/v1/jobs/{job_id}/discoveries": [
+      "get"
+    ],
+    "/api/v1/jobs/{job_id}/export": [
+      "get"
+    ],
+    "/api/v1/jobs/{job_id}/pause": [
+      "post"
+    ],
+    "/api/v1/jobs/{job_id}/recover": [
+      "post"
+    ],
+    "/api/v1/jobs/{job_id}/results": [
+      "get"
+    ],
+    "/api/v1/jobs/{job_id}/resume": [
+      "post"
+    ],
+    "/api/v1/jobs/{job_id}/start": [
+      "post"
+    ],
+    "/api/v1/jobs/{job_id}/tasks": [
+      "get"
+    ],
+    "/api/v1/jobs/{job_id}/verify-artifacts": [
+      "post"
+    ],
+    "/api/v1/monitor": [
+      "get"
+    ],
+    "/api/v1/settings/engine": [
+      "get"
+    ],
+    "/api/v1/version": [
+      "get"
+    ],
+    "/health/live": [
+      "get"
+    ],
+    "/health/ready": [
+      "get"
+    ]
+  },
+  "source_sha256": "c233d699913bb9c365dd064a2daf23292b54b5eab39b74c71a6a0db69c81bd0b",
+  "verified_deployment": "native Windows",
+  "version": "1.0.0"
+}

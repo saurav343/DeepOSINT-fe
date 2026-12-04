@@ -1,0 +1,7 @@
+* text=auto
+*.mjs text eol=lf
+*.sh text eol=lf
+*.yml text eol=lf
+Dockerfile text eol=lf
+contracts/*.json -text
+*.png binary

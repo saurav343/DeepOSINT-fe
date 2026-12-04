@@ -1,0 +1,45 @@
+{
+  "name": "deeposint-fe",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "playwright test",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "contract:generate": "openapi-typescript contracts/openapi.v1.json -o src/services/schema.d.ts && node scripts/generate-inputs.mjs",
+    "contract:check": "node scripts/check-contract.mjs",
+    "lint": "eslint src e2e scripts vite.config.ts playwright.config.ts"
+  },
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.0",
+    "@tanstack/react-query": "5.108.4",
+    "lucide-react": "1.87.0",
+    "openapi-fetch": "0.17.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-markdown": "10.1.0",
+    "react-router-dom": "7.18.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.2",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "eslint": "10.16.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "openapi-typescript": "7.13.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0",
+    "vite": "8.4.1"
+  },
+  "private": true,
+  "description": "DataMine AI frontend for the DeepOSINT gateway",
+  "engines": {
+    "node": ">=24.21.0"
+  }
+}

@@ -1,0 +1,4 @@
+services:
+  backend:
+    environment:
+      CRAWL4_AI_BASE_DIRECTORY: /var/lib/datamine

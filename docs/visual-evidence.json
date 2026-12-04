@@ -1,0 +1,77 @@
+{
+  "contract": "visual-contract.md",
+  "targetViewports": [
+    "360x800",
+    "768x900",
+    "1024x900",
+    "1440x900",
+    "1672x941",
+    "1920x1080"
+  ],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Playwright checked keyboard access to the skip link, mobile navigation and the home workspace. Axe reported no selected WCAG A/AA violations on the narrow homepage or authenticated export page."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "Six Chromium viewport captures checked document width, visible mode controls, collapsed advanced options and a stable header."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "pass",
+      "evidence": "Playwright observed the health indicator resolve from the initial gateway query."
+    },
+    "empty": {
+      "status": "pass",
+      "evidence": "Home shows unavailable chat history, and Discovered URLs showed an empty collection from a real run."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "The offline Playwright suite observed an unavailable gateway and displayed the connection error."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "The real gateway returned a partial run and failed crawl result for the controlled negative path."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "The real gateway completed the example crawl. The browser rendered results, read artifact previews and downloaded JSON."
+    },
+    "permission": {
+      "status": "pass",
+      "evidence": "The real gateway rejected a password and rejected validation for an origin outside the configured allowlist."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "360x800",
+      "artifact": "screenshots/home-360x800.png",
+      "observation": "Stacked modes and examples, mobile navigation, attachment controls fit."
+    },
+    {
+      "viewport": "768x900",
+      "artifact": "screenshots/home-768x900.png",
+      "observation": "Mobile navigation and three mode cards fit without horizontal overflow."
+    },
+    {
+      "viewport": "1024x900",
+      "artifact": "screenshots/home-1024x900.png",
+      "observation": "Persistent sidebar and three mode cards fit side by side."
+    },
+    {
+      "viewport": "1440x900",
+      "artifact": "screenshots/home-1440x900.png",
+      "observation": "Desktop sidebar, composer and examples retain their alignment."
+    },
+    {
+      "viewport": "1672x941",
+      "artifact": "screenshots/home-1672x941.png",
+      "observation": "Reference aspect ratio with layered mark, three compact modes and lavender waves."
+    },
+    {
+      "viewport": "1920x1080",
+      "artifact": "screenshots/home-1920x1080.png",
+      "observation": "Bounded composer and navigation remain aligned on wide desktop."
+    }
+  ]
+}
