@@ -63,6 +63,7 @@ export function Planner() {
       <ErrorMessage error={error} />
       <button className="primary" disabled={!permitted || !confirmed || busy || !!review}>{validate.isPending ? 'Validating…' : 'Validate crawl plan'}</button>
     </form>
+    <p><Link to="/plans">Draft advanced extraction requirements</Link></p>
     {review && <section className="panel form-stack"><h2>Validated crawl plan</h2><p>Gateway-approved origins: {review.details.authorized_origins.join(', ')}</p>
       <ul>{review.details.seeds.map(url => <li key={url}>{url}</li>)}</ul>
       <p>Creating a run saves the plan. Start it from Runs & Activity when ready.</p>

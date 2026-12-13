@@ -4,7 +4,7 @@
   "capabilities": "GET /api/v1/capabilities",
   "default_development_loopback": "http://127.0.0.1:8000",
   "generate": "python -m scripts.generate_api_contract",
-  "openapi_sha256": "c06ec9129b77ee731947185094a5e7072910070dfd641f6cd89e9e7fb3cb56ef",
+  "openapi_sha256": "e72cfc9140224e61acd72882911d65a7b84b347be892faeb543e47a295bfc7e7",
   "openapi_url": "/openapi.json",
   "operations": {
     "/api/v1/auth/login": [
@@ -16,7 +16,142 @@
     "/api/v1/auth/me": [
       "get"
     ],
+    "/api/v1/auth/revoke-all": [
+      "post"
+    ],
+    "/api/v1/bulk/parse": [
+      "post"
+    ],
+    "/api/v1/bulk/submit": [
+      "post"
+    ],
     "/api/v1/capabilities": [
+      "get"
+    ],
+    "/api/v1/conversations": [
+      "get",
+      "post"
+    ],
+    "/api/v1/conversations/agent-capability": [
+      "get"
+    ],
+    "/api/v1/conversations/{conversation_id}": [
+      "get"
+    ],
+    "/api/v1/conversations/{conversation_id}/agent-runs": [
+      "post"
+    ],
+    "/api/v1/conversations/{conversation_id}/agent-runs/{turn_id}": [
+      "get"
+    ],
+    "/api/v1/conversations/{conversation_id}/agent-runs/{turn_id}/review": [
+      "post"
+    ],
+    "/api/v1/conversations/{conversation_id}/agent-sources": [
+      "post"
+    ],
+    "/api/v1/conversations/{conversation_id}/archive": [
+      "post"
+    ],
+    "/api/v1/conversations/{conversation_id}/attachments": [
+      "get",
+      "post"
+    ],
+    "/api/v1/conversations/{conversation_id}/events": [
+      "get"
+    ],
+    "/api/v1/conversations/{conversation_id}/exports/{fmt}": [
+      "get"
+    ],
+    "/api/v1/conversations/{conversation_id}/messages": [
+      "get"
+    ],
+    "/api/v1/conversations/{conversation_id}/scope/revoke": [
+      "post"
+    ],
+    "/api/v1/conversations/{conversation_id}/turns": [
+      "post"
+    ],
+    "/api/v1/conversations/{conversation_id}/turns/{turn_id}/approve": [
+      "post"
+    ],
+    "/api/v1/conversations/{conversation_id}/turns/{turn_id}/cancel": [
+      "post"
+    ],
+    "/api/v1/credentials": [
+      "get",
+      "post"
+    ],
+    "/api/v1/credentials/migrate": [
+      "post"
+    ],
+    "/api/v1/credentials/{name}": [
+      "delete"
+    ],
+    "/api/v1/credentials/{name}/validate": [
+      "post"
+    ],
+    "/api/v1/datasets": [
+      "get"
+    ],
+    "/api/v1/datasets/{dataset_id}": [
+      "get"
+    ],
+    "/api/v1/datasets/{dataset_id}/artifacts/{digest}": [
+      "get"
+    ],
+    "/api/v1/datasets/{dataset_id}/evidence": [
+      "get"
+    ],
+    "/api/v1/datasets/{dataset_id}/export/{fmt}": [
+      "get"
+    ],
+    "/api/v1/datasets/{dataset_id}/records": [
+      "get"
+    ],
+    "/api/v1/datasets/{dataset_id}/records/{record_id}": [
+      "get"
+    ],
+    "/api/v1/diagnostics/full": [
+      "get"
+    ],
+    "/api/v1/discovery/jobs": [
+      "get"
+    ],
+    "/api/v1/discovery/jobs/{job_id}": [
+      "get"
+    ],
+    "/api/v1/discovery/jobs/{job_id}/approvals": [
+      "get"
+    ],
+    "/api/v1/discovery/jobs/{job_id}/approve": [
+      "post"
+    ],
+    "/api/v1/discovery/jobs/{job_id}/export": [
+      "post"
+    ],
+    "/api/v1/discovery/jobs/{job_id}/provenance": [
+      "get"
+    ],
+    "/api/v1/discovery/jobs/{job_id}/resume": [
+      "post"
+    ],
+    "/api/v1/discovery/jobs/{job_id}/run": [
+      "post"
+    ],
+    "/api/v1/discovery/jobs/{job_id}/visual-process": [
+      "post"
+    ],
+    "/api/v1/discovery/plan": [
+      "post"
+    ],
+    "/api/v1/discovery/providers": [
+      "get"
+    ],
+    "/api/v1/graph/{dataset_id}": [
+      "get"
+    ],
+    "/api/v1/graph/{dataset_id}/entities/{entity_id}": [
       "get"
     ],
     "/api/v1/health": [
@@ -74,14 +209,86 @@
     "/api/v1/jobs/{job_id}/verify-artifacts": [
       "post"
     ],
+    "/api/v1/models/endpoints": [
+      "post"
+    ],
+    "/api/v1/models/endpoints/{endpoint_id}": [
+      "delete"
+    ],
+    "/api/v1/models/endpoints/{endpoint_id}/test": [
+      "post"
+    ],
+    "/api/v1/models/overview": [
+      "get"
+    ],
+    "/api/v1/models/profiles": [
+      "post"
+    ],
+    "/api/v1/models/profiles/{profile_id}/probe": [
+      "post"
+    ],
+    "/api/v1/models/roles": [
+      "post"
+    ],
     "/api/v1/monitor": [
+      "get"
+    ],
+    "/api/v1/multimodal/discovery/{job_id}/plan": [
+      "post"
+    ],
+    "/api/v1/multimodal/jobs/{job_id}": [
+      "get"
+    ],
+    "/api/v1/multimodal/jobs/{job_id}/actions/{action}": [
+      "post"
+    ],
+    "/api/v1/multimodal/jobs/{job_id}/export": [
+      "get"
+    ],
+    "/api/v1/ops/backups": [
+      "get",
+      "post"
+    ],
+    "/api/v1/ops/backups/{backup_id}/restore-test": [
+      "post"
+    ],
+    "/api/v1/ops/backups/{backup_id}/verify": [
+      "post"
+    ],
+    "/api/v1/ops/retention": [
+      "post"
+    ],
+    "/api/v1/ops/storage": [
+      "get"
+    ],
+    "/api/v1/providers": [
       "get"
     ],
     "/api/v1/settings/engine": [
       "get"
     ],
+    "/api/v1/settings/runtime": [
+      "get",
+      "post"
+    ],
     "/api/v1/version": [
       "get"
+    ],
+    "/api/v1/workspace/jobs": [
+      "get",
+      "post"
+    ],
+    "/api/v1/workspace/jobs/{app_job_id}": [
+      "get"
+    ],
+    "/api/v1/workspace/jobs/{app_job_id}/actions/{action}": [
+      "post"
+    ],
+    "/api/v1/workspace/jobs/{app_job_id}/extract": [
+      "post"
+    ],
+    "/api/v1/workspace/plan": [
+      "post"
     ],
     "/health/live": [
       "get"
@@ -90,7 +297,7 @@
       "get"
     ]
   },
-  "source_sha256": "c233d699913bb9c365dd064a2daf23292b54b5eab39b74c71a6a0db69c81bd0b",
+  "source_sha256": "a061157985e54ace30bdbc8fdadf740df8d009acbf765dea2065ec4b12e46bcc",
   "verified_deployment": "native Windows",
   "version": "1.0.0"
 }

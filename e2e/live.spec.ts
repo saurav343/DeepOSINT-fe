@@ -1,8 +1,9 @@
 import { test, expect } from '@playwright/test'
-import { readFileSync } from 'node:fs'
+import { mkdirSync, readFileSync } from 'node:fs'
 import AxeBuilder from '@axe-core/playwright'
 
 test('real browser to gateway and engine', async ({ page, request }) => {
+  mkdirSync('docs/freeze/screenshots', { recursive: true })
   const live = await request.get('http://127.0.0.1:18765/openapi.json')
   expect(await live.json()).toEqual(JSON.parse(readFileSync('contracts/openapi.v1.json', 'utf8')))
   await page.goto('/planner')
@@ -26,7 +27,11 @@ test('real browser to gateway and engine', async ({ page, request }) => {
   await expect(page.getByRole('heading', { name: 'Crawl run' })).toBeVisible()
   await page.getByRole('button', { name: 'Start run' }).click()
   await expect(page.getByText('completed', { exact: true }).first()).toBeVisible({ timeout: 30_000 })
+  await page.screenshot({ path: 'docs/freeze/screenshots/live-run.png', fullPage: true })
   await page.getByRole('link', { name: 'Open results' }).click()
+  await page.getByRole('checkbox', { name: 'Select result Example Domain' }).check()
+  await expect(page.getByText('1 selected on this page')).toBeVisible()
+  await page.screenshot({ path: 'docs/freeze/screenshots/live-results.png', fullPage: true })
   await page.getByRole('button', { name: 'Example Domain' }).click()
   await page.getByRole('button', { name: 'Preview Markdown' }).click()
   await expect(page.getByLabel('Artifact preview')).toContainText(/documentation examples/i)

@@ -1,0 +1,76 @@
+
+> deeposint-fe@1.0.0 test
+> playwright test e2e/phase8-live.spec.ts --output test-results/phase8-unified
+
+[WebServer] (node:51272) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] INFO:     Started server process [13968]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:18765 (Press CTRL+C to quit)
+[WebServer] 2026-12-08 18:32:27,222 datamine.http INFO request_id=f31b4d39adf943c78da7e4a5bcac6495 method=GET route=/health/ready status=200 elapsed_ms=0.0
+
+Running 1 test using 1 worker
+
+(node:40992) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] 2026-12-08 18:32:28,542 datamine.http INFO request_id=12c0d882a9f144afa692a8a4da23ab79 method=GET route=/api/v1/health status=401 elapsed_ms=265.0
+[WebServer] 2026-12-08 18:32:28,646 datamine.http INFO request_id=d3d58a3691c142208e294c8fd09cc3f0 method=POST route=/api/v1/auth/login status=200 elapsed_ms=94.0
+[WebServer] 2026-12-08 18:32:28,686 datamine.http INFO request_id=527b47bc99704d828110b8824860f5b8 method=GET route=/api/v1/workspace/jobs status=200 elapsed_ms=16.0
+[WebServer] 2026-12-08 18:32:28,702 datamine.http INFO request_id=e7e69f383a914d7f969b4264407bc589 method=GET route=/api/v1/health status=200 elapsed_ms=47.0
+[WebServer] 2026-12-08 18:32:28,703 datamine.http INFO request_id=32eb761a0bd0456d80402e6cbdc90183 method=GET route=/api/v1/capabilities status=200 elapsed_ms=0.0
+[WebServer] 2026-12-08 18:32:29,408 datamine.http INFO request_id=b780ca54bc21439fa20f4cdabf8bb9ef method=POST route=/api/v1/workspace/plan status=200 elapsed_ms=16.0
+[WebServer] 2026-12-08 18:32:29,443 datamine.http INFO request_id=b7187482d9e34168a3a8a7bcbe204b89 method=POST route=/api/v1/workspace/jobs status=201 elapsed_ms=31.0
+[WebServer] 2026-12-08 18:32:29,498 datamine.http INFO request_id=545e3447937a4a84b0bf6ab21d275b06 method=GET route=/api/v1/workspace/jobs/{app_job_id} status=200 elapsed_ms=15.0
+[WebServer] 2026-12-08 18:32:31,525 datamine.http INFO request_id=0d0f62d1bb514bc2b85f286bff9fcb53 method=GET route=/api/v1/workspace/jobs/{app_job_id} status=200 elapsed_ms=16.0
+[WebServer] 2026-12-08 18:32:31,865 datamine.http INFO request_id=54b2e356827f4a85a4f6e4405e06300d method=POST route=/api/v1/workspace/jobs/{app_job_id}/extract status=200 elapsed_ms=31.0
+[WebServer] 2026-12-08 18:32:31,878 datamine.http INFO request_id=29e272487d0a4d05850a877560ba6a7d method=GET route=/api/v1/workspace/jobs/{app_job_id} status=200 elapsed_ms=0.0
+[WebServer] 2026-12-08 18:32:32,109 datamine.http INFO request_id=ef5079fe513246fbaa8fae5bb703c123 method=POST route=/api/v1/bulk/parse status=200 elapsed_ms=0.0
+[WebServer] 2026-12-08 18:32:32,977 datamine.http INFO request_id=a563caa983cd4c99ad0942e79f18cd35 method=POST route=/api/v1/bulk/submit status=201 elapsed_ms=31.0
+[WebServer] 2026-12-08 18:32:33,063 datamine.http INFO request_id=ee4b89b299f44dae9f5c3ec563b6dceb method=GET route=/api/v1/workspace/jobs/{app_job_id} status=200 elapsed_ms=31.0
+[WebServer] 2026-12-08 18:32:35,096 datamine.http INFO request_id=e9bf89eab82f45acafd1130f56f11175 method=GET route=/api/v1/workspace/jobs/{app_job_id} status=200 elapsed_ms=15.0
+[WebServer] 2026-12-08 18:32:37,107 datamine.http INFO request_id=0710b257349743448a8ebfe147a98405 method=GET route=/api/v1/workspace/jobs/{app_job_id} status=200 elapsed_ms=0.0
+[WebServer] 2026-12-08 18:32:37,495 datamine.http INFO request_id=dd505fdf82884ca98f645dc648bb83a2 method=GET route=/api/v1/discovery/providers status=200 elapsed_ms=0.0
+[WebServer] 2026-12-08 18:32:37,506 datamine.http INFO request_id=0fc0fba774704236910854849fc23b67 method=GET route=/api/v1/discovery/jobs status=200 elapsed_ms=0.0
+[WebServer] 2026-12-08 18:32:37,516 datamine.http INFO request_id=e77c77ac42b2421f92707dd64465b403 method=GET route=/api/v1/capabilities status=200 elapsed_ms=16.0
+[WebServer] 2026-12-08 18:32:37,651 datamine.http INFO request_id=51ad255117c24755bd67f0a19c61d763 method=POST route=/api/v1/discovery/plan status=201 elapsed_ms=47.0
+[WebServer] 2026-12-08 18:32:37,663 datamine.http INFO request_id=76961196d13846f48e33ea9b1ba8febe method=GET route=/api/v1/discovery/jobs status=200 elapsed_ms=0.0
+[WebServer] 2026-12-08 18:32:37,677 datamine.http INFO request_id=35927cc6c7a543a8af77a8830afc3f99 method=GET route=/api/v1/discovery/jobs/{job_id} status=200 elapsed_ms=0.0
+[WebServer] 2026-12-08 18:32:37,692 datamine.http INFO request_id=70e548d902654e7cb0a5eb5ad5c0df94 method=GET route=/api/v1/discovery/jobs/{job_id}/approvals status=200 elapsed_ms=16.0
+[WebServer] 2026-12-08 18:32:48,710 datamine.http INFO request_id=f770296c485b49928a863def1b63aad9 method=GET route=/api/v1/workspace/jobs status=200 elapsed_ms=0.0
+[WebServer] 2026-12-08 18:32:58,734 datamine.http INFO request_id=8dc23749d9fa4d84be8ee606e4c65609 method=GET route=/api/v1/health status=200 elapsed_ms=16.0
+[WebServer] 2026-12-08 18:33:07,541 datamine.http INFO request_id=27d0aeb6528545ea995cb9198710c8a5 method=GET route=/api/v1/capabilities status=200 elapsed_ms=15.0
+[WebServer] 2026-12-08 18:33:08,734 datamine.http INFO request_id=a035190ae3de42d59815b9263d5ce14c method=GET route=/api/v1/workspace/jobs status=200 elapsed_ms=16.0
+[WebServer] 2026-12-08 18:33:15,374 datamine.http INFO request_id=86e8c168fb054dbc99f03b18bd5bc3f6 method=POST route=/api/v1/discovery/jobs/{job_id}/run status=200 elapsed_ms=37609.0
+[WebServer] 2026-12-08 18:33:15,388 datamine.http INFO request_id=e5655770ab194264a47c701865e82ffc method=GET route=/api/v1/discovery/jobs/{job_id} status=200 elapsed_ms=16.0
+[WebServer] 2026-12-08 18:33:15,397 datamine.http INFO request_id=d4d6327c5c3e4defa501c34186406085 method=GET route=/api/v1/discovery/jobs status=200 elapsed_ms=16.0
+[WebServer] 2026-12-08 18:33:15,414 datamine.http INFO request_id=3d6d0b94dc96400096f52c581043eb75 method=GET route=/api/v1/discovery/jobs/{job_id}/approvals status=200 elapsed_ms=32.0
+[WebServer] 2026-12-08 18:33:15,986 datamine.http INFO request_id=652045c7c6074093ab287a3f4725aec5 method=GET route=/api/v1/datasets status=422 elapsed_ms=0.0
+[WebServer] 2026-12-08 18:33:15,997 datamine.http INFO request_id=e2cfc807599c473e86b8ad547523c679 method=GET route=/api/v1/capabilities status=200 elapsed_ms=15.0
+[WebServer] 2026-12-08 18:33:16,518 datamine.http INFO request_id=c7b6af330a984416a7ee98382682aa88 method=GET route=/api/v1/datasets status=422 elapsed_ms=0.0
+[WebServer] 2026-12-08 18:33:16,991 datamine.http INFO request_id=d5b8628c753e4707b087937b7ffce9a4 method=GET route=/api/v1/datasets status=422 elapsed_ms=0.0
+[WebServer] 2026-12-08 18:33:17,498 datamine.http INFO request_id=a3a7a5a43a364063a583f1a660e81dab method=GET route=/api/v1/settings/engine status=200 elapsed_ms=0.0
+[WebServer] 2026-12-08 18:33:17,608 datamine.http INFO request_id=0fbeef2353804d47bdf644d614f55cc3 method=GET route=/api/v1/credentials status=200 elapsed_ms=0.0
+[WebServer] 2026-12-08 18:33:17,618 datamine.http INFO request_id=e4e5776eae754737bc33eaa013fdbbfc method=GET route=/api/v1/settings/runtime status=200 elapsed_ms=15.0
+[WebServer] 2026-12-08 18:33:17,700 datamine.http INFO request_id=0bf9d207281d455d8a0c5d215f2dbd28 method=POST route=/api/v1/credentials status=200 elapsed_ms=16.0
+[WebServer] 2026-12-08 18:33:17,934 datamine.http INFO request_id=e8c91c44595e4f7f8cacc15fd2e60538 method=GET route=/api/v1/providers status=200 elapsed_ms=344.0
+[WebServer] 2026-12-08 18:33:17,950 datamine.http INFO request_id=1640e4d661434e9694848fd6b8fd038c method=GET route=/api/v1/credentials status=200 elapsed_ms=16.0
+[WebServer] 2026-12-08 18:33:17,957 datamine.http INFO request_id=3bd38bb491564e679c43f34604ea84ed method=GET route=/api/v1/settings/runtime status=200 elapsed_ms=0.0
+[WebServer] 2026-12-08 18:33:18,092 datamine.http INFO request_id=dd8c8ee4421a4049ab867d19dc52d6c0 method=DELETE route=/api/v1/credentials/{name} status=200 elapsed_ms=15.0
+[WebServer] 2026-12-08 18:33:18,284 datamine.http INFO request_id=35028a7b2c27404cb69de8d0cffc5a79 method=GET route=/api/v1/providers status=200 elapsed_ms=172.0
+[WebServer] 2026-12-08 18:33:18,344 datamine.http INFO request_id=ccf3caa152ae4bf380222ba15b6a2350 method=GET route=/api/v1/credentials status=200 elapsed_ms=0.0
+[WebServer] 2026-12-08 18:33:18,355 datamine.http INFO request_id=86ca705f857442228d228777a7942d20 method=GET route=/api/v1/settings/runtime status=200 elapsed_ms=0.0
+[WebServer] 2026-12-08 18:33:18,776 datamine.http INFO request_id=9cc21beae307467f87ed19aa61470da0 method=GET route=/api/v1/health status=200 elapsed_ms=16.0
+[WebServer] 2026-12-08 18:33:18,808 datamine.http INFO request_id=c8f04ffae21d46b5be1c4a89b6674b42 method=GET route=/api/v1/ops/backups status=200 elapsed_ms=31.0
+[WebServer] 2026-12-08 18:33:18,810 datamine.http INFO request_id=59593bbe003541c6be4453294471ea88 method=GET route=/api/v1/ops/storage status=200 elapsed_ms=31.0
+[WebServer] 2026-12-08 18:33:18,825 datamine.http INFO request_id=24300b87227c401eae4f154132c8bf76 method=GET route=/api/v1/monitor status=200 elapsed_ms=47.0
+[WebServer] 2026-12-08 18:33:18,962 datamine.http INFO request_id=ae772840260f471cb73da55710c29d0b method=GET route=/api/v1/diagnostics/full status=200 elapsed_ms=203.0
+[WebServer] 2026-12-08 18:33:19,167 datamine.http INFO request_id=1be8a94b97b94a87996d0d34b03e9297 method=POST route=/api/v1/ops/backups status=201 elapsed_ms=93.0
+[WebServer] 2026-12-08 18:33:19,294 datamine.http INFO request_id=6ca33d132fa643e69ff047ba30dfb2a1 method=GET route=/api/v1/diagnostics/full status=200 elapsed_ms=125.0
+[WebServer] 2026-12-08 18:33:19,308 datamine.http INFO request_id=5ec16c8ec354411196e398a5f266df36 method=GET route=/api/v1/ops/backups status=200 elapsed_ms=16.0
+[WebServer] 2026-12-08 18:33:19,318 datamine.http INFO request_id=da959555a16c43ccbcbbfc2951224195 method=GET route=/api/v1/ops/storage status=200 elapsed_ms=0.0
+[WebServer] 2026-12-08 18:33:19,428 datamine.http INFO request_id=35f962703e7a4ccdb0c4cc0aadf84daa method=POST route=/api/v1/ops/backups/{backup_id}/verify status=200 elapsed_ms=0.0
+[WebServer] 2026-12-08 18:33:19,547 datamine.http INFO request_id=af833bb287e047048915749bca8ae52b method=POST route=/api/v1/ops/backups/{backup_id}/restore-test status=200 elapsed_ms=31.0
+  ok 1 e2e\phase8-live.spec.ts:4:1 › Phase 8 live integrated UI: Mode A, B, C, Graph, Evidence, Exports, DPAPI Vault & Backup Ops (52.2s)
+
+  1 passed (57.9s)

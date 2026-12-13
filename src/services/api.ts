@@ -14,6 +14,7 @@ export class ApiError extends Error {
 }
 
 let bearer: string | undefined
+let sessionRequests = new AbortController()
 let expiration: ReturnType<typeof setTimeout> | undefined
 const listeners = new Set<() => void>()
 export const session = {
@@ -25,6 +26,8 @@ export const session = {
   set(token?: string, seconds?: number) {
     if (bearer === token) return
     clearTimeout(expiration)
+    sessionRequests.abort()
+    sessionRequests = new AbortController()
     bearer = token
     void queryClient.cancelQueries()
     queryClient.clear()
@@ -36,13 +39,21 @@ export const session = {
 export const api = createClient<paths>({
   baseUrl: window.location.origin,
   fetch: async request => {
+    const activeSession = sessionRequests.signal
+    const path = new URL(request.url).pathname
+    const executesDiscovery = request.method === 'POST' &&
+      /^\/api\/v1\/discovery\/jobs\/[^/]+\/(?:run|resume|visual-process)$/.test(path)
+    const deadline = AbortSignal.timeout(executesDiscovery ? 120_000 : 20_000)
     try {
       return await fetch(request, {
-        signal: AbortSignal.any([request.signal, AbortSignal.timeout(20_000)]),
+        signal: AbortSignal.any([request.signal, activeSession, deadline]),
         redirect: 'error', cache: 'no-store', credentials: 'same-origin',
       })
     } catch (error) {
       if (request.signal.aborted) throw error
+      if (executesDiscovery && deadline.aborted) {
+        throw new ApiError(0, 'The gateway response timed out. Check discovery status before retrying.')
+      }
       throw new ApiError(0, 'The gateway could not be reached. Check the connection and try again.')
     }
   },
@@ -50,6 +61,8 @@ export const api = createClient<paths>({
 
 api.use({
   onRequest({ request }) {
+    const url = new URL(request.url)
+    if (url.origin !== window.location.origin || !url.pathname.startsWith('/api/v1/')) throw new ApiError(0, 'Invalid gateway request origin.')
     if (bearer) request.headers.set('Authorization', 'Bearer ' + bearer)
   },
   async onResponse({ request, response }) {

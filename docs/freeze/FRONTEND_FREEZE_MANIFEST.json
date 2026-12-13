@@ -1,0 +1,12 @@
+{
+  "phase": "4.FE.1",
+  "status": "frontend-v1-frozen",
+  "baseline": "7d63d75",
+  "apiContract": "1.0.0",
+  "verifiedSnapshotSha256": "c06ec9129b77ee731947185094a5e7072910070dfd641f6cd89e9e7fb3cb56ef",
+  "freezeDate": "2026-12-04",
+  "scope": "frontend-controlled-v1-acceptance-closed",
+  "proposedServices": "PROPOSED_NOT_IMPLEMENTED",
+  "knownLimitations": "KNOWN_LIMITATIONS.md",
+  "screenshots": "screenshots/"
+}

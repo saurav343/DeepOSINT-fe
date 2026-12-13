@@ -3,7 +3,7 @@ import { defineConfig, devices } from '@playwright/test'
 const live = process.env.DATAMINE_E2E_LIVE === '1'
 export default defineConfig({
   testDir: 'e2e',
-  testIgnore: live ? [] : ['**/live.spec.ts'],
+  testIgnore: live ? [] : ['**/live.spec.ts', '**/phase8-live.spec.ts', '**/adie01-live.spec.ts'],
   workers: 1,
   timeout: 65_000,
   use: { ...devices['Desktop Chrome'], baseURL: 'http://127.0.0.1:3101', trace: 'retain-on-failure' },

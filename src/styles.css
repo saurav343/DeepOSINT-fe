@@ -84,3 +84,14 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .artifact-preview { border: 1px solid var(--border); border-radius: 10px; padding: 12px; max-height: 50dvh; overflow: auto; }
 .artifact-preview img { display: block; max-width: 100%; }
 @media (max-width: 700px) { .page { width: calc(100% - 32px); margin-top: 26px; } }
+
+.feature-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px; }
+.graph-viewport { height: 440px; margin-block: 16px; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.page .fields input, .page .fields select { min-width: 0; padding: 8px; border: 1px solid var(--border); border-radius: 8px; background: white; }
+.schema-field { min-width: 0; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: #fdfcff; }
+.schema-field legend { padding-inline: 6px; font-weight: 650; }
+.schema-field .wide-field { grid-column: 1 / -1; }
+.nested-fields { display: grid; gap: 12px; margin: 4px 0 0 16px; padding-left: 14px; border-left: 2px solid #d9c8ef; }
+.workflow-editor { padding-top: 18px; border-top: 1px solid var(--border); }
+.notice.error li { margin-block: 3px; }
+@media (max-width: 680px) { .feature-columns { grid-template-columns: 1fr; gap: 0; } }

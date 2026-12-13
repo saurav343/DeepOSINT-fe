@@ -1,0 +1,57 @@
+{
+  "$defs": {
+    "Capability": {
+      "additionalProperties": false,
+      "properties": {
+        "configured": {
+          "title": "Configured",
+          "type": "boolean"
+        },
+        "health": {
+          "enum": [
+            "ready",
+            "available",
+            "configured",
+            "disabled",
+            "unavailable",
+            "blocked",
+            "degraded"
+          ],
+          "title": "Health",
+          "type": "string"
+        },
+        "implemented": {
+          "title": "Implemented",
+          "type": "boolean"
+        },
+        "permitted": {
+          "title": "Permitted",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "implemented",
+        "configured",
+        "permitted",
+        "health"
+      ],
+      "title": "Capability",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "features": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Capability"
+      },
+      "title": "Features",
+      "type": "object"
+    }
+  },
+  "required": [
+    "features"
+  ],
+  "title": "Capabilities",
+  "type": "object"
+}
